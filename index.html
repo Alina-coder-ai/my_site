@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0d1117;
+      color:white;
+      overflow-x:hidden;
+      min-height:100vh;
+      position:relative;
+    }
+
+    /* Background Shapes */
+
+    body::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(135deg, transparent 75%, #00bfff22 75%),
+      linear-gradient(45deg, transparent 75%, #00bfff22 75%);
+      background-size:120px 120px;
+      opacity:.4;
+      z-index:-2;
+    }
+
+    .triangle{
+      position:absolute;
+      width:0;
+      height:0;
+      border-left:40px solid transparent;
+      border-right:40px solid transparent;
+      border-bottom:70px solid #00bfff;
+      opacity:.8;
+      filter:drop-shadow(0 0 15px #00bfff);
+      z-index:-1;
+    }
+
+    .triangle:nth-child(1){
+      top:50px;
+      left:60px;
+    }
+
+    .triangle:nth-child(2){
+      top:80px;
+      right:100px;
+      transform:rotate(180deg);
+    }
+
+    .triangle:nth-child(3){
+      bottom:100px;
+      right:150px;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      width:90%;
+      margin:30px auto;
+      padding:18px 40px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(0,191,255,.4);
+      backdrop-filter:blur(10px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 0 20px rgba(0,191,255,.2);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#fff;
+    }
+
+    .logo span{
+      color:#00bfff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:35px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      position:relative;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:#00bfff;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:#00bfff;
+      transition:.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* Hero Section */
+
+    .hero{
+      width:90%;
+      margin:20px auto;
+      padding:80px 30px;
+      border-radius:25px;
+      border:2px solid #00bfff;
+      background:rgba(255,255,255,0.03);
+      text-align:center;
+      box-shadow:
+      0 0 15px #00bfff,
+      inset 0 0 15px rgba(0,191,255,.2);
+    }
+
+    .profile-ring{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      margin:auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      animation:rotate 6s linear infinite;
+    }
+
+    .profile-ring::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      border:5px dashed #00bfff;
+      box-shadow:0 0 20px #00bfff;
+    }
+
+    @keyframes rotate{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    .profile-ring img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid white;
+      animation:counterRotate 6s linear infinite;
+    }
+
+    @keyframes counterRotate{
+      100%{
+        transform:rotate(-360deg);
+      }
+    }
+
+    .hero h1{
+      margin-top:35px;
+      font-size:48px;
+      font-weight:700;
+    }
+
+    .hero p{
+      width:70%;
+      margin:20px auto;
+      color:#cfcfcf;
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    .line{
+      width:100px;
+      height:4px;
+      background:#00bfff;
+      margin:25px auto;
+      border-radius:10px;
+      box-shadow:0 0 10px #00bfff;
+    }
+
+    /* Cards */
+
+    .cards{
+      width:90%;
+      margin:50px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.04);
+      border:2px solid rgba(0,191,255,.6);
+      border-radius:22px;
+      padding:20px;
+      transition:.4s;
+      box-shadow:
+      0 0 12px rgba(0,191,255,.5),
+      inset 0 0 10px rgba(0,191,255,.15);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:
+      0 0 25px #00bfff,
+      inset 0 0 15px rgba(0,191,255,.2);
+    }
+
+    .card img{
+      width:100%;
+      border-radius:16px;
+      object-fit:cover;
+    }
+
+    .code-box{
+      background:#0b0f14;
+      border-radius:16px;
+      padding:20px;
+      min-height:250px;
+      color:#00bfff;
+      overflow:auto;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .code-box span{
+      color:#ff7b72;
+    }
+
+    .code-box .green{
+      color:#7ee787;
+    }
+
+    .code-box .yellow{
+      color:#f2cc60;
+    }
+
+    .contact-card{
+      background:white;
+      color:black;
+    }
+
+    .contact-card h2{
+      margin-bottom:15px;
+    }
+
+    .contact-card input,
+    .contact-card textarea{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      outline:none;
+    }
+
+    .contact-card button{
+      padding:12px 25px;
+      border:none;
+      border-radius:10px;
+      background:#00bfff;
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .contact-card button:hover{
+      background:#0099cc;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:34px;
+      }
+
+      .hero p{
+        width:100%;
+      }
+
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+    }
+
+    /* FOOTER */
+
+.footer{
+  width:100%;
+  position:absolute;
+  bottom:10;
+  left:0;
+  padding:20px 0;
+  background:rgba(10,16,32,.9);
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backdrop-filter:blur(10px);
+}
+
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  gap:15px;
+}
+
+.pagination a{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-decoration:none;
+  color:white;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  transition:.4s;
+}
+
+.pagination a:hover,
+.pagination a.active{
+  background:linear-gradient(45deg,#00fff2,#a100ff);
+  box-shadow:0 0 20px #00fff2;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Triangles -->
+
+  <div class="triangle"></div>
+  <div class="triangle"></div>
+  <div class="triangle"></div>
+
+  <!-- Navbar -->
+
+  <nav class="navbar">
+    <div class="logo">Alina<span>Sarfraz</span></div>
+
+    <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="Projects.html">Projects</a>
+      <a href="skill.html">Skills</a>
+      <a href="contacts.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="profile-ring">
+      <img src="https://i.pravatar.cc/300" alt="profile">
+    </div>
+
+    <h1>Full-stack developer & UI/UX designer</h1>
+
+    <p>
+      Passionate software engineer creating modern, responsive and interactive websites
+      with clean UI design and powerful functionality.
+    </p>
+
+    <div class="line"></div>
+
+  </section>
+
+  <!-- Cards -->
+
+  <section class="cards">
+
+    <!-- Card 1 -->
+
+    <div class="card">
+      <div class="code-box">
+<pre>
+<span>const</span> app = {
+  <span class="green">name</span>: <span class="yellow">'Portfolio'</span>,
+  <span class="green">skills</span>: [
+    <span class="yellow">'HTML'</span>,
+    <span class="yellow">'CSS'</span>,
+    <span class="yellow">'JavaScript'</span>
+  ]
+}
+</pre>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="dashboard">
+    </div>
+
+    <!-- Card 3 -->
+
+    <div class="card">
+      <div class="code-box">
+<pre>
+<span>function</span> createUI() {
+  <span>return</span> (
+    &lt;section&gt;
+      &lt;h1&gt;Creative UI&lt;/h1&gt;
+    &lt;/section&gt;
+  )
+}
+</pre>
+      </div>
+    </div>
+<!--
+
+    <div class="card">
+      <div class="code-box">
+<pre>
+<span>if</span>(developer === true){
+   buildAmazingUI();
+}
+</pre>
+      </div>
+    </div>
+
+    
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="laptop">
+    </div>
+
+   
+    <div class="card contact-card">
+
+      <h2>Contact</h2>
+
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="5" placeholder="Your Message"></textarea>
+
+      <button>Send Message</button>
+
+    </div>
+           -->
+  </section>
+
+  
+
+  <script>
+
+    // Smooth Glow Animation
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      card.addEventListener("mousemove", () => {
+        card.style.borderColor = "#00ffff";
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.borderColor = "rgba(0,191,255,.6)";
+      });
+    });
+
+  </script>
+
+<div class="footer">
+
+    <div class="pagination">
+
+      <a href="index.html">&#10094;</a>
+      <a href="about.html" class="active">1</a>
+      <a href="Projects.html">2</a>
+      <a href="skill.html">3</a>
+      <a href="contacts.html">&#10095;</a>
+
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0a1020;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.card{
+  width:500px;
+  padding:50px;
+  border-radius:30px;
+  text-align:center;
+  background:rgba(255,255,255,.04);
+  border:1px solid #a100ff;
+  box-shadow:0 0 30px #a100ff55;
+}
+
+.profile{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  padding:5px;
+  background:linear-gradient(45deg,#00fff2,#a100ff);
+  margin:auto;
+  margin-bottom:30px;
+}
+
+.profile img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.socials div{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#111827;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:1px solid #00fff2;
+  cursor:pointer;
+}
+.imge img{
+  padding-inline: 35px;
+  margin-inline: 25px;
+}
+h1{
+  font-size:45px;
+  margin-bottom:20px;
+}
+
+p{
+  line-height:1.8;
+  color:#ddd;
+}
+
+button{
+  margin-top:30px;
+  padding:5px 15px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(to right,#00fff2,#a100ff);
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.download-btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 20px;
+  border-radius:40px;
+  background:linear-gradient(to right,#00fff2,#a100ff);
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:600;
+  transition:.4s;
+}
+
+.download-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #00fff2;
+}
+/* FOOTER */
+
+.footer{
+  width:100%;
+  position:absolute;
+  bottom:0;
+  left:0;
+  padding:10px 0;
+  background:rgba(10,16,32,.9);
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backdrop-filter:blur(10px);
+}
+
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  gap:15px;
+}
+
+.pagination a{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-decoration:none;
+  color:white;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  transition:.4s;
+}
+
+.pagination a:hover,
+.pagination a.active{
+  background:linear-gradient(45deg,#00fff2,#a100ff);
+  box-shadow:0 0 20px #00fff2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="profile">
+<img src="https://i.pravatar.cc/400" alt="">
+</div>
+
+<div class="socials">
+<div class="imge">
+  <a href="https://www.instagram.com/code_with_alina/">
+    <img src="C:\Users\laptope zone\Desktop\basic class\icons8-instagram-48.png" alt="">
+  </a>
+</div>
+<div class="imge">
+  <a href="https://www.linkedin.com/in/syeda-alina-gilani-b95722406/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BbjjGRWmiQUexskhSfK3oIw%3D%3D">
+    <img src="C:\Users\laptope zone\Desktop\basic class\icons8-linkedin-48.png" alt="">
+  </a>
+</div>
+<div class="imge">
+    <a href="https://www.facebook.com/profile.php?id=61572356465899">
+      <img src="C:\Users\laptope zone\Desktop\basic class\icons8-facebook-48 (1).png" alt="">
+    </a>
+</div>
+</div>
+
+<h1>About Me</h1>
+
+<p>
+I am a passionate Full Stack Developer who creates modern,
+responsive and futuristic websites with interactive UI design.
+</p>
+
+<button>
+    <a href="c:\Users\laptope zone\Downloads\syeda_alina_gilani_resume (1).pdf" download class="download-btn">
+  View my CV
+</a>
+</button>
+
+</div>
+<div class="footer">
+
+    <div class="pagination">
+
+      <a href="index.html">&#10094;</a>
+      <a href="about.html" class="active">1</a>
+      <a href="Projects.html">2</a>
+      <a href="skill.html">3</a>
+      <a href="contacts.html">&#10095;</a>
+
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
